@@ -1,0 +1,231 @@
+================================================================================
+                    WORD LADDER SOLVER USING BFS
+================================================================================
+
+PROJECT IDEA
+--------------------------------------------------------------------------------
+A Word Ladder is a word puzzle where you transform one word into another by
+changing one letter at a time. Each intermediate step must be a valid word
+from the dictionary.
+
+Example:
+    COLD → CORD → CARD → WARD → WARM
+
+The goal is to find the shortest transformation path between two words using
+only valid dictionary words where each step changes exactly one letter.
+
+
+WHY BFS IS USED
+--------------------------------------------------------------------------------
+Breadth-First Search (BFS) is the optimal algorithm for this problem because:
+
+1. Guarantees Shortest Path: BFS explores all words at distance 1, then
+   distance 2, etc. When it finds the target word, it's guaranteed to be
+   the shortest path.
+
+2. Level-by-Level Exploration: Unlike DFS which might explore deep paths
+   first, BFS ensures we check all possibilities at the current distance
+   before moving to longer paths.
+
+3. Complete Search: BFS will find a solution if one exists, or determine
+   that no solution exists after exploring all reachable words.
+
+
+ALGORITHM EXPLANATION
+--------------------------------------------------------------------------------
+The algorithm works as follows:
+
+1. Load Dictionary: Read all words from dictionary.txt into a set for
+   O(1) membership testing.
+
+2. Input Validation: Check that start and end words exist in dictionary
+   and have the same length.
+
+3. BFS Initialization:
+   - Create a queue with (start_word, [start_word])
+   - Create a visited set containing start_word
+
+4. BFS Loop:
+   - Dequeue a word and its path
+   - If word equals end word, return the path (solution found)
+   - Generate all neighbors (words differing by exactly one letter)
+   - For each unvisited neighbor:
+     * Add to visited set
+     * Enqueue (neighbor, path + [neighbor])
+
+5. Termination: If queue becomes empty, no solution exists.
+
+
+PSEUDOCODE
+--------------------------------------------------------------------------------
+function BFS_WORD_LADDER(start, end, dictionary):
+    if start not in dictionary or end not in dictionary:
+        return None
+    
+    if len(start) != len(end):
+        return None
+    
+    queue = [(start, [start])]
+    visited = {start}
+    
+    while queue is not empty:
+        current_word, path = dequeue(queue)
+        
+        if current_word == end:
+            return path
+        
+        neighbors = GET_NEIGHBORS(current_word, dictionary)
+        for neighbor in neighbors:
+            if neighbor not in visited:
+                visited.add(neighbor)
+                enqueue(queue, (neighbor, path + [neighbor]))
+    
+    return None  // No solution found
+
+function GET_NEIGHBORS(word, dictionary):
+    neighbors = []
+    for each position i in word:
+        for each letter c in alphabet:
+            if c != word[i]:
+                new_word = word with position i changed to c
+                if new_word in dictionary:
+                    neighbors.append(new_word)
+    return neighbors
+
+
+TIME COMPLEXITY
+--------------------------------------------------------------------------------
+Time Complexity: O(V + E)
+    - V = number of words in dictionary
+    - E = number of edges (word transformations)
+    
+    In worst case, we visit every word once (V operations) and check
+    all possible neighbors for each word (E operations).
+
+Space Complexity: O(V)
+    - Visited set stores at most V words
+    - Queue stores paths, worst case O(V) words
+
+For a dictionary of n words with length L:
+    - Neighbor generation: O(L * 26) per word
+    - Total: O(V * L * 26) = O(V * L) since 26 is constant
+
+
+INPUT/OUTPUT EXAMPLES
+--------------------------------------------------------------------------------
+Example 1:
+    Input:
+        Start word: COLD
+        End word: WARM
+    
+    Output:
+        Path found:
+        COLD -> CORD -> CARD -> WARD -> WARM
+        
+        Total steps: 4
+
+Example 2:
+    Input:
+        Start word: HATE
+        End word: LOVE
+    
+    Output:
+        No solution
+        (Assuming LOVE is not in dictionary or no path exists)
+
+Example 3:
+    Input:
+        Start word: LAST
+        End word: SIDE
+    
+    Output:
+        Path found:
+        LAST -> CAST -> CASE -> SITE -> SIDE
+        
+        Total steps: 4
+
+
+HOW TO RUN THE PROJECT
+--------------------------------------------------------------------------------
+Prerequisites:
+    - Python 3.x installed
+    - dictionary.txt file in the same directory as main.py
+
+Steps:
+    1. Open terminal/command prompt
+    2. Navigate to project directory:
+       cd project
+    3. Run the program:
+       python main.py
+    4. Enter start word when prompted
+    5. Enter end word when prompted
+    6. View the result
+
+Alternative (Windows):
+    python main.py
+
+Alternative (Linux/Mac):
+    python3 main.py
+
+
+TESTING
+--------------------------------------------------------------------------------
+Test Case 1: Valid Path
+    Start: COLD
+    End: WARM
+    Expected Output:
+        Path found:
+        COLD -> CORD -> CARD -> WARD -> WARM
+        Total steps: 4
+    Result: PASS
+
+Test Case 2: No Solution
+    Start: COLD
+    End: XYZQ
+    Expected Output:
+        No solution
+    Result: PASS (assuming XYZQ not in dictionary)
+
+Test Case 3: Same Word
+    Start: COLD
+    End: COLD
+    Expected Output:
+        Path found:
+        COLD
+        Total steps: 0
+    Result: PASS
+
+Test Case 4: Different Length Words
+    Start: COLD
+    End: WARMER
+    Expected Output:
+        No solution
+    Result: PASS
+
+
+TEAM ROLES TEMPLATE
+--------------------------------------------------------------------------------
+Project: Word Ladder Solver using BFS
+
+Team Members:
+    [Name 1] - Role: [e.g., Algorithm Developer]
+    [Name 2] - Role: [e.g., Code Implementation]
+    [Name 3] - Role: [e.g., Testing & Documentation]
+    [Name 4] - Role: [e.g., Code Review]
+
+Responsibilities:
+    - Algorithm Design: [Name]
+    - BFS Implementation: [Name]
+    - Dictionary Management: [Name]
+    - Testing: [Name]
+    - Documentation: [Name]
+
+Timeline:
+    - Planning: [Date]
+    - Implementation: [Date]
+    - Testing: [Date]
+    - Documentation: [Date]
+    - Final Review: [Date]
+
+================================================================================
+

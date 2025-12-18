@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Ladder Solver | BFS Algorithm</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🔤</span>
+                <h1>Word Ladder Solver</h1>
+            </div>
+            <p class="subtitle">Find the shortest transformation path using BFS Algorithm</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Input Section -->
+            <section class="input-section glass-card">
+                <h2 class="section-title">Enter Words</h2>
+                <div class="input-group">
+                    <div class="input-wrapper">
+                        <label for="startWord">Start Word</label>
+                        <input 
+                            type="text" 
+                            id="startWord" 
+                            placeholder="e.g., COLD"
+                            maxlength="10"
+                            autocomplete="off"
+                        >
+                    </div>
+                    <div class="arrow-icon">→</div>
+                    <div class="input-wrapper">
+                        <label for="endWord">End Word</label>
+                        <input 
+                            type="text" 
+                            id="endWord" 
+                            placeholder="e.g., WARM"
+                            maxlength="10"
+                            autocomplete="off"
+                        >
+                    </div>
+                </div>
+                <button id="solveBtn" class="solve-btn">
+                    <span class="btn-text">Find Path</span>
+                    <span class="btn-icon">🔍</span>
+                </button>
+            </section>
+
+            <!-- Result Section -->
+            <section id="resultSection" class="result-section glass-card hidden">
+                <h2 class="section-title">Result</h2>
+                <div id="resultContent" class="result-content">
+                    <!-- Results will be displayed here -->
+                </div>
+            </section>
+
+            <!-- Dictionary Info -->
+            <section class="info-section glass-card">
+                <h2 class="section-title">Dictionary</h2>
+                <div class="info-content">
+                    <div class="info-item">
+                        <span class="info-label">Total Words:</span>
+                        <span id="wordCount" class="info-value">0</span>
+                    </div>
+                    <div class="dictionary-words" id="dictionaryWords">
+                        <!-- Dictionary words will be listed here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Algorithm Info -->
+            <section class="algorithm-section glass-card">
+                <h2 class="section-title">How It Works</h2>
+                <div class="algorithm-steps">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Load Dictionary</h3>
+                            <p>Words are loaded into a set for O(1) lookup</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>BFS Traversal</h3>
+                            <p>Explore all words at distance 1, then 2, etc.</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Find Neighbors</h3>
+                            <p>Generate valid words by changing one letter</p>
+                        </div>
+                    </div>
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Return Shortest Path</h3>
+                            <p>BFS guarantees the first solution is optimal</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Word Ladder Solver using BFS Algorithm</p>
+        </footer>
+    </div>
+
+    <script src="dictionary.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
